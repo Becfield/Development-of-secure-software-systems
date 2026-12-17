@@ -1,14 +1,11 @@
--- Предметная область: Онлайн-магазин книг
--- Авторы книг
-CREATE TABLE authors (
+CREATE TABLE IF NOT EXISTS authors (
     id          SERIAL PRIMARY KEY,
     full_name   VARCHAR(200) NOT NULL,
     birth_year  INT,
     country     VARCHAR(100)
 );
 
--- Книги
-CREATE TABLE books (
+CREATE TABLE IF NOT EXISTS books (
     id          SERIAL PRIMARY KEY,
     title       VARCHAR(300) NOT NULL,
     author_id   INT NOT NULL REFERENCES authors(id) ON DELETE RESTRICT,
@@ -18,8 +15,7 @@ CREATE TABLE books (
     published   INT
 );
 
--- Покупатели
-CREATE TABLE customers (
+CREATE TABLE IF NOT EXISTS customers (
     id          SERIAL PRIMARY KEY,
     full_name   VARCHAR(200) NOT NULL,
     email       VARCHAR(200) NOT NULL UNIQUE,
@@ -27,8 +23,7 @@ CREATE TABLE customers (
     city        VARCHAR(100)
 );
 
--- Заказы
-CREATE TABLE orders (
+CREATE TABLE IF NOT EXISTS orders (
     id          SERIAL PRIMARY KEY,
     customer_id INT NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,
     order_date  TIMESTAMP NOT NULL DEFAULT NOW(),
@@ -36,8 +31,7 @@ CREATE TABLE orders (
                 CHECK (status IN ('new', 'paid', 'shipped', 'delivered', 'cancelled'))
 );
 
--- Позиции заказа
-CREATE TABLE order_items (
+CREATE TABLE IF NOT EXISTS order_items (
     id          SERIAL PRIMARY KEY,
     order_id    INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
     book_id     INT NOT NULL REFERENCES books(id) ON DELETE RESTRICT,

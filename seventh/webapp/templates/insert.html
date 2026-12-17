@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Добавление данных — Книжный магазин{% endblock %}
+{% block content %}
+<h1>Добавление данных</h1>
+<div class="cards">
+  {% for t, title in table_titles.items() %}
+    <div class="card">
+      <a href="{{ url_for('insert_table', table=t) }}">➕ В одну строку в «{{ t }}»</a>
+      <p class="muted">{{ title }}: заполнить форму новой записи.</p>
+    </div>
+  {% endfor %}
+  <div class="card">
+    <a href="{{ url_for('insert_order_items') }}">🧾 Заказ + несколько позиций</a>
+    <p class="muted">Вставка в две связанные таблицы (orders → order_items) в одной транзакции.</p>
+  </div>
+  {% for t, title in table_titles.items() %}
+    <div class="card">
+      <a href="{{ url_for('insert_bulk', table=t) }}">📄 Несколько строк в «{{ t }}»</a>
+      <p class="muted">{{ title }}: массовая вставка строк (executemany).</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

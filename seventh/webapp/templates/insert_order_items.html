@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Заказ + позиции — Книжный магазин{% endblock %}
+{% block content %}
+<h1>Заказ с позициями (orders → order_items)</h1>
+<div class="card">
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <h2>Данные заказа</h2>
+    <label for="customer_id">customer_id</label>
+    <input id="customer_id" type="number" name="customer_id" required>
+    <label for="order_date">order_date <span class="muted">(необязательно, по умолчанию NOW())</span></label>
+    <input id="order_date" type="datetime-local" name="order_date">
+    <label for="status">status</label>
+    <select id="status" name="status">
+      {% for s in statuses %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+    </select>
+
+    <h2>Позиции заказа</h2>
+    <div id="items">
+      <div class="filter-row">
+        <input class="val" type="number" name="item_book_id" placeholder="book_id">
+        <input class="val" type="number" name="item_quantity" placeholder="quantity">
+        <input class="val" type="number" name="item_unit_price" step="0.01" placeholder="unit_price">
+      </div>
+    </div>
+    <template id="item-template">
+      <div class="filter-row">
+        <input class="val" type="number" name="item_book_id" placeholder="book_id">
+        <input class="val" type="number" name="item_quantity" placeholder="quantity">
+        <input class="val" type="number" name="item_unit_price" step="0.01" placeholder="unit_price">
+      </div>
+    </template>
+    <button type="button" class="muted" style="background:#eef2f6;color:#2c3e50;" onclick="addItem()">+ добавить позицию</button>
+    <button type="submit">Сохранить заказ</button>
+    <a href="{{ url_for('insert_page') }}" style="margin-left:12px;">назад</a>
+  </form>
+</div>
+
+<script>
+function addItem() {
+  const tpl = document.getElementById('item-template');
+  document.getElementById('items').appendChild(tpl.content.cloneNode(true));
+}
+</script>
+{% endblock %}

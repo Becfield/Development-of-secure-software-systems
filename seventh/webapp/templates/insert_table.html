@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Добавление в «{{ table }}» — Книжный магазин{% endblock %}
+{% block content %}
+<h1>Добавление строки в «{{ table }}»</h1>
+<div class="card">
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {% for f in fields %}
+      <label for="f-{{ f.name }}">{{ f.name }}{% if not f.required %} <span class="muted">(необязательно)</span>{% endif %}</label>
+      {% if f.type == 'select' %}
+        <select id="f-{{ f.name }}" name="{{ f.name }}">
+          {% for ch in f.choices %}<option value="{{ ch }}">{{ ch }}</option>{% endfor %}
+        </select>
+      {% elif f.type == 'number' %}
+        <input id="f-{{ f.name }}" type="number" name="{{ f.name }}" step="{{ f.step }}" {% if f.required %}required{% endif %}>
+      {% else %}
+        <input id="f-{{ f.name }}" type="{{ f.type }}" name="{{ f.name }}" {% if f.required %}required{% endif %}>
+      {% endif %}
+    {% endfor %}
+    <button type="submit">Добавить</button>
+    <a href="{{ url_for('insert_page') }}" style="margin-left:12px;">назад</a>
+  </form>
+</div>
+{% endblock %}

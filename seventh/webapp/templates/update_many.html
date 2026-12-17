@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Массовое обновление «{{ table }}» — Книжный магазин{% endblock %}
+{% block content %}
+<h1>Массовое обновление записей в «{{ table }}»</h1>
+<div class="card">
+  <p class="muted">Список значений фильтра передаётся в запрос <b>одним параметром</b>:
+  <span class="mono">UPDATE {{ table }} SET … WHERE &lt;колонка&gt; = ANY(%s)</span></p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="set_col">Какую колонку обновить</label>
+    <select id="set_col" name="set_col">
+      {% for c in cols %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+    </select>
+    <label for="set_val">Новое значение</label>
+    <input id="set_val" type="text" name="set_val" required>
+
+    <label for="filter_col">Фильтр по колонке</label>
+    <select id="filter_col" name="filter_col">
+      {% for c in (['id'] + cols) %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+    </select>
+    <label for="filter_vals">Значения фильтра (по одному в строке или через запятую)</label>
+    <textarea id="filter_vals" name="filter_vals" placeholder="1&#10;2&#10;3"></textarea>
+    <button type="submit">Обновить</button>
+    <a href="{{ url_for('update_page') }}" style="margin-left:12px;">назад</a>
+  </form>
+</div>
+{% endblock %}

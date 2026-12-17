@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ошибка — Книжный магазин{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Ошибка</h1>
+  <p>{{ message }}</p>
+  <a href="{{ url_for('main') if session.get('token') else url_for('login') }}">На главную</a>
+</div>
+{% endblock %}
